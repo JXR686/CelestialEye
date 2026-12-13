@@ -1,3 +1,4 @@
+
 name: Build APK
 on: [push, workflow_dispatch]
 jobs:
@@ -11,9 +12,10 @@ jobs:
         java-version: '17'
         distribution: 'temurin'
     - name: Build Debug APK
-      run: |
-        chmod +x gradlew || true
-        ./gradlew assembleDebug
+      uses: gradle/gradle-build-action@v2
+      with:
+        gradle-version: 8.2
+        arguments: assembleDebug
     - name: Upload APK
       uses: actions/upload-artifact@v3
       with:

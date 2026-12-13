@@ -1,5 +1,4 @@
 package com.celestial.eye
-
 import android.Manifest
 import android.annotation.SuppressLint
 import android.content.ContentValues

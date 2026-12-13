@@ -1,48 +1,37 @@
 <?xml version="1.0" encoding="utf-8"?>
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:id="@+id/mainLayout" android:layout_width="match_parent" android:layout_height="match_parent" android:background="#0A0A0A">
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#000000">
 
-    <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" app:layout_constraintTop_toTopOf="parent" app:layout_constraintBottom_toTopOf="@+id/bottomPanel">
-        <androidx.camera.view.PreviewView android:id="@+id/viewFinder" android:layout_width="match_parent" android:layout_height="match_parent" />
-        <View android:id="@+id/tintOverlay" android:layout_width="match_parent" android:layout_height="match_parent" />
-        <View android:id="@+id/aiGrid" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@drawable/grid_lines" android:visibility="gone" />
-        <View android:id="@+id/levelLine" android:layout_width="200dp" android:layout_height="2dp" android:background="#00FF00" android:layout_gravity="center" />
+    <androidx.camera.view.PreviewView
+        android:id="@+id/viewFinder"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
 
-        <com.celestial.eye.RotaryKnobView android:id="@+id/rotaryKnob" android:layout_width="150dp" android:layout_height="150dp" android:layout_gravity="end|center_vertical" android:layout_marginEnd="20dp" />
-        <SeekBar android:id="@+id/zoomBar" android:layout_width="200dp" android:layout_height="wrap_content" android:layout_gravity="start|center_vertical" android:layout_marginStart="-60dp" android:rotation="270" android:max="100" android:progress="0" />
+    <com.celestial.eye.RotaryKnobView
+        android:id="@+id/rotaryKnob"
+        android:layout_width="100dp"
+        android:layout_height="100dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        android:layout_marginEnd="20dp" />
 
-        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:padding="20dp" android:gravity="center_vertical">
-            <Button android:id="@+id/btnRatio" android:layout_width="wrap_content" android:layout_height="40dp" android:text="4:3" android:textSize="12sp" android:backgroundTint="#333333" android:layout_weight="1"/>
-            <Button android:id="@+id/btnRoot" android:layout_width="wrap_content" android:layout_height="40dp" android:text="☢️ 极客核武" android:textSize="12sp" android:backgroundTint="#333333" android:layout_weight="1"/>
-            <TextView android:id="@+id/tvTempStatus" android:layout_width="wrap_content" android:layout_height="40dp" android:text="🌡️ 待命" android:textColor="#00FF88" android:textSize="12sp" android:gravity="center" android:background="#55000000" android:paddingStart="10dp" android:paddingEnd="10dp" android:layout_weight="1"/>
-        </LinearLayout>
-        <TextView android:id="@+id/tvCountdown" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="#FFFFFF" android:textSize="80sp" android:textStyle="bold" android:visibility="gone" android:layout_gravity="center" />
-    </FrameLayout>
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        app:layout_constraintBottom_toBottomOf="parent"
+        android:padding="20dp">
 
-    <LinearLayout android:id="@+id/bottomPanel" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:background="#CC000000" app:layout_constraintBottom_toBottomOf="parent">
-        <HorizontalScrollView android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="5dp">
-            <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center">
-                <Button android:id="@+id/modeNormal" android:layout_width="wrap_content" android:layout_height="40dp" android:text="普通" android:backgroundTint="#6c8cff" android:textSize="12sp"/>
-                <Button android:id="@+id/modeNight" android:layout_width="wrap_content" android:layout_height="40dp" android:text="🌃 夜景" android:backgroundTint="#333333" android:textSize="12sp" android:layout_marginStart="8dp"/>
-                <Button android:id="@+id/modeDocument" android:layout_width="wrap_content" android:layout_height="40dp" android:text="📄 文档" android:backgroundTint="#333333" android:textSize="12sp" android:layout_marginStart="8dp"/>
-                <Button android:id="@+id/modeTimelapse" android:layout_width="wrap_content" android:layout_height="40dp" android:text="⏳ 延时" android:backgroundTint="#333333" android:textSize="12sp" android:layout_marginStart="8dp"/>
-                <Button android:id="@+id/modeMoon" android:layout_width="wrap_content" android:layout_height="40dp" android:text="🌕 月亮" android:backgroundTint="#333333" android:textSize="12sp" android:layout_marginStart="8dp"/>
-            </LinearLayout>
-        </HorizontalScrollView>
-        <HorizontalScrollView android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="10dp">
-            <LinearLayout android:id="@+id/filterContainer" android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="horizontal" />
-        </HorizontalScrollView>
-        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:padding="15dp" android:orientation="horizontal">
-            <Button android:id="@+id/btnTimer" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="⏱️ 定时" android:backgroundTint="#222222"/>
-            <ImageButton android:id="@+id/btnCapture" android:layout_width="80dp" android:layout_height="80dp" android:background="@drawable/shutter_bg" />
-            <Button android:id="@+id/btnVideo" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="🎥 录像" android:backgroundTint="#222222"/>
-        </LinearLayout>
+        <Button
+            android:id="@+id/btnCapture"
+            android:layout_width="60dp"
+            android:layout_height="60dp"
+            android:text="拍"
+            android:layout_weight="1"/>
     </LinearLayout>
 
-    <androidx.constraintlayout.widget.ConstraintLayout android:id="@+id/warningOverlay" android:layout_width="match_parent" android:layout_height="match_parent" android:background="#E6000000" android:visibility="gone" android:clickable="true" android:focusable="true">
-        <TextView android:id="@+id/tvWarningText" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="☢️ 警告：底层超频开启\n将解除温控并强制满血输出\n请确保已夹上 40W 散热器！" android:textColor="#FF4444" android:textSize="24sp" android:textStyle="bold" android:textAlignment="center" android:lineSpacingExtra="10dp" app:layout_constraintTop_toTopOf="parent" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintVertical_bias="0.3"/>
-        <TextView android:id="@+id/tvCountdownBig" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="10" android:textColor="#FFFFFF" android:textSize="120sp" android:textStyle="bold" app:layout_constraintTop_toBottomOf="@id/tvWarningText" app:layout_constraintBottom_toTopOf="@id/btnCancel" app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent"/>
-        <Button android:id="@+id/btnCancel" android:layout_width="200dp" android:layout_height="60dp" android:text="❌ 取消点火" android:textSize="18sp" android:backgroundTint="#666666" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent" android:layout_marginBottom="100dp"/>
-    </androidx.constraintlayout.widget.ConstraintLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>
